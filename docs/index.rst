@@ -80,6 +80,12 @@ instantiating it requires no contructor arguments.
 
 >>> from mftool import Mftool
 >>> mf = Mftool()
+
+The one optional argument is ``verify``, which checks the server's TLS certificate and is on
+by default. Turn it off only when something on your network intercepts HTTPS, such as a
+corporate proxy: every request the library makes then goes out unverified.
+
+>>> mf = Mftool(verify=False)
 >>> print(mf)
 Driver Class for The Association of Mutual Funds in India (AMFI)
 
