@@ -37,8 +37,15 @@ class Mftool:
     class which implements all the functionality for
     Mutual Funds in India
     """
-    def __init__(self):
+    def __init__(self, verify=True):
+        """
+        :param verify: verify the server's TLS certificate (default True). Pass False only when
+                something on the network intercepts HTTPS, such as a corporate proxy; every
+                request the library makes then goes out unverified.
+        """
+        self._verify = bool(verify)
         self._session = requests.session()
+        self._session.verify = self._verify
         self._const = Utilities().values
         # URL list
         self._get_quote_url = self._const['get_quote_url']
@@ -686,7 +693,7 @@ class Mftool:
                 report_date = get_today()
         try:
             data = {"maturityType": 1,"category": category,"subCategory": int(key),"mfid": 0,"reportDate": report_date}
-            html = httpx.post(performance_url,headers={"User-Agent":"Mozilla/5.0"},timeout=25, json=data)
+            html = httpx.post(performance_url,headers={"User-Agent":"Mozilla/5.0"},timeout=25, json=data, verify=self._verify)
             for result in html.json()['data']:
                 scheme_details = {}
                 scheme_details['scheme_name'] = result['schemeName']
