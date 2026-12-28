@@ -92,7 +92,14 @@ class Mftool:
         for scheme_data in data:
             if ";" in scheme_data:
                 scheme = scheme_data.split(";")
-                scheme_info[scheme[0]] = f"{scheme[3]} - {scheme[5]}" if len(scheme) > 5 else scheme[3]
+                # AMFI keeps the plan in its own column ("Direct Plan", "Regular
+                # Plan", or empty), so the name on its own no longer says which
+                # plan a scheme is (#135). Put the plan back into the name.
+                name = scheme[3].strip()
+                if len(scheme) > 5:
+                    plan = scheme[4].strip()
+                    name = f"{name} - {plan} - {scheme[5].strip()}" if plan else f"{name} - {scheme[5].strip()}"
+                scheme_info[scheme[0]] = name
 
         result = render_response(scheme_info, as_json)
         # Cache the result
