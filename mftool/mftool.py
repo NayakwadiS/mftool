@@ -587,8 +587,8 @@ class Mftool:
     def get_scheme_historical_nav_for_dates(self, code, start_date, end_date, as_json=False, as_dataframe=False):
         """
         gets the scheme historical data between start_date and end_date for a given scheme code
-        :param start_date: string '%Y-%m-%d'
-        :param end_date: string '%Y-%m-%d'
+        :param start_date: string '%d-%m-%Y'
+        :param end_date: string '%d-%m-%Y'
         :param code: scheme code
         :param as_json: default false
         :param as_dataframe: default false
@@ -819,13 +819,11 @@ class Mftool:
 
     def compare_trend(self, codes, start_date, end_date):
         """
-        plot and Compare trend of mutual funds
-        :param start_date: string '%Y-%m-%d'
-        :param end_date: string '%Y-%m-%d'
-        :param code: scheme code
-        :param as_json: default false
-        :param as_dataframe: default false
-        :return: dict or None
+        Plot the NAV trends of multiple mutual funds.
+        :param codes: iterable of scheme codes to compare
+        :param start_date: string '%d-%m-%Y'
+        :param end_date: string '%d-%m-%Y'
+        :return: None
         :raises: HTTPError, URLError
         """
         all_mf = pd.DataFrame()
